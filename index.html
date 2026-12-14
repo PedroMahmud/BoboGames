@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar ABC Bersama Bobo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #F8FAFC; --card: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #E2E8F0; --sky: #0284C7; --amber: #D97706; --green: #059669; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    h1, h2, h3, .display { font-family: "Outfit", system-ui, sans-serif; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.95); border-bottom: 1px solid var(--border); }
+    .nav-wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 1.15rem; background: none; border: none; cursor: pointer; color: var(--text); white-space: nowrap; }
+    .nav-links { display: flex; gap: 10px; overflow-x: auto; }
+    .nav-btn { background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 6px; font-weight: 600; font-size: .92rem; color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .nav-btn.active { color: var(--sky); border-bottom-color: var(--sky); }
+    .sound-btn { padding: 8px 14px; border-radius: 12px; border: none; font-weight: 600; font-size: .88rem; cursor: pointer; background: var(--sky); color: #fff; white-space: nowrap; }
+    .sound-btn.muted { background: #E2E8F0; color: var(--text); }
+    main { max-width: 1100px; width: 100%; margin: 0 auto; padding: 24px 16px 48px; flex: 1; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
+    .hero { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; }
+    @media (min-width: 768px) { .hero { grid-template-columns: 1.4fr 1fr; } .split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: start; } }
+    .bobo-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .bobo-avatar { width: 88px; height: 88px; border-radius: 18px; border: 1px solid var(--border); background: #EFF6FF; flex-shrink: 0; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .btn-primary { background: var(--sky); color: #fff; border: none; padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; }
+    .btn-amber { background: #FFFBEB; color: #78350F; border: 1px solid #FDE68A; padding: 13px 20px; border-radius: 12px; font-weight: 600; font-size: .95rem; cursor: pointer; }
+    .btn-ghost { background: #F1F5F9; color: var(--text); border: none; padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 24px; }
+    .mode-card { text-align: left; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 20px; cursor: pointer; transition: border-color .15s; }
+    .mode-card:hover { border-color: var(--sky); }
+    .az-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 10px; margin-top: 14px; }
+    .az-tile { border: 2px solid var(--border); background: #fff; border-radius: 14px; padding: 10px 4px; text-align: center; cursor: pointer; min-height: 62px; }
+    .az-tile.active { background: var(--sky); border-color: var(--sky); color: #fff; }
+    .az-tile.heard { border-color: #10B981; }
+    .spot-illus { width: 150px; height: 150px; margin: 0 auto; display: flex; align-items: center; justify-content: center; border-radius: 20px; border: 1px solid var(--border); }
+    .spot-illus svg { width: 120px; height: 120px; }
+    .quiz-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 20px; }
+    @media (min-width: 640px) { .quiz-grid { grid-template-columns: repeat(4, 1fr); } }
+    .opt-card { border: 2px solid var(--border); background: #fff; border-radius: 16px; padding: 18px 10px; text-align: center; cursor: pointer; min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .opt-card svg { width: 72px; height: 72px; }
+    .opt-card.correct { background: #ECFDF5; border-color: #10B981; color: #065F46; }
+    .opt-card.wrong { opacity: .45; }
+    .slots { display: flex; justify-content: center; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+    .slot { width: 56px; height: 64px; border: 2px dashed #CBD5E1; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: "Outfit", sans-serif; font-size: 1.9rem; font-weight: 800; color: #94A3B8; background: #F8FAFC; }
+    .slot.filled { border-style: solid; border-color: #10B981; background: #ECFDF5; color: #065F46; }
+    .tiles { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .tile { width: 56px; height: 56px; border: 2px solid #CBD5E1; border-radius: 14px; background: #fff; font-family: "Outfit", sans-serif; font-size: 1.6rem; font-weight: 800; cursor: pointer; }
+    .tile:disabled { opacity: .3; cursor: default; }
+    .meta { color: #64748B; font-size: .88rem; margin-top: 8px; }
+    footer { border-top: 1px solid var(--border); background: #fff; padding: 16px; text-align: center; font-size: .85rem; color: #64748B; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <button class="brand" onclick="go('home')">Belajar Bersama Bobo</button>
+      <div class="nav-links">
+        <button class="nav-btn active" id="nav-home" onclick="go('home')">Utama</button>
+        <button class="nav-btn" id="nav-learn" onclick="go('learn')">Kenal Huruf</button>
+        <button class="nav-btn" id="nav-quiz" onclick="go('quiz')">Teka Huruf</button>
+        <button class="nav-btn" id="nav-spell" onclick="go('spell')">Eja Kata</button>
+      </div>
+      <button class="sound-btn" id="sound-toggle" onclick="toggleSound()">Suara: Hidup</button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <footer>Belajar ABC Bersama Bobo · Bermain sambil belajar</footer>
+
+  <script>
+    const LETTERS = [{"letter":"A","lower":"a","word":"Ayam","syllables":"A · yam","isVowel":true,"sentence":"Ayam berkokok di waktu pagi, kok-kok-kok!","voiceScript":"Huruf A! A untuk Ayam. A, yam, Ayam! Ayam berkokok di waktu pagi!","accentHex":"#DC2626","surfaceTint":"#FEF2F2","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M52 24c4-8 14-8 16 0 6-4 13 2 9 9 3 4-2 9-7 7\" fill=\"#EF4444\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><ellipse cx=\"62\" cy=\"68\" rx=\"30\" ry=\"24\" fill=\"#FEF3C7\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><circle cx=\"46\" cy=\"48\" r=\"15\" fill=\"#FEF3C7\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><path d=\"M32 48l-11 4 11 5z\" fill=\"#F59E0B\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><circle cx=\"42\" cy=\"45\" r=\"3\" fill=\"#1E293B\"/><path d=\"M54 91v12M68 91v12\" stroke=\"#D97706\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"},{"letter":"B","lower":"b","word":"Bola","syllables":"Bo · la","isVowel":false,"sentence":"Bola bulat melantun tinggi di padang.","voiceScript":"Huruf B! B untuk Bola. Bo, la, Bola! Bola bulat melantun tinggi di padang.","accentHex":"#0284C7","surfaceTint":"#F0F9FF","svg":"<svg viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"38\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"3\"/><path d=\"M60 44l14 10-5 16H51l-5-16z\" fill=\"#0284C7\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><path d=\"M60 44V22M74 54l20-8M69 70l14 19M51 70L37 89M46 54L26 46\" stroke=\"#1E293B\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg>"},{"letter":"C","lower":"c","word":"Cawan","syllables":"Ca · wan","isVowel":false,"sentence":"Cawan comel berisi susu suam untuk sarapan.","voiceScript":"Huruf C! C untuk Cawan. Ca, wan, Cawan! Cawan comel berisi susu suam.","accentHex":"#D97706","surfaceTint":"#FFFBEB","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M84 52h10c9 0 14 6 14 14s-5 14-14 14h-10\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M30 46h56v28c0 16-12 24-28 24S30 90 30 74V46z\" fill=\"#FBBF24\" stroke=\"#1E293B\" stroke-width=\"3\"/><ellipse cx=\"58\" cy=\"46\" rx=\"28\" ry=\"7\" fill=\"#FEF3C7\" stroke=\"#1E293B\" stroke-width=\"2.5\"/></svg>"},{"letter":"D","lower":"d","word":"Daun","syllables":"Da · un","isVowel":false,"sentence":"Daun hijau segar bergoyang ditiup angin.","voiceScript":"Huruf D! D untuk Daun. Da, un, Daun! Daun hijau segar ditiup angin.","accentHex":"#059669","surfaceTint":"#ECFDF5","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M26 92C26 52 54 24 94 24c0 40-28 68-68 68z\" fill=\"#22C55E\" stroke=\"#1E293B\" stroke-width=\"3\"/><path d=\"M18 100c14-16 42-44 74-74\" stroke=\"#1E293B\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\"/></svg>"},{"letter":"E","lower":"e","word":"Epal","syllables":"E · pal","isVowel":true,"sentence":"Epal merah manis dan rangup apabila digigit.","voiceScript":"Huruf E! E untuk Epal. E, pal, Epal! Epal merah manis dan rangup.","accentHex":"#E11D48","surfaceTint":"#FFF1F2","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M60 34c0-10 5-16 10-18\" stroke=\"#78350F\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M62 28c12-10 26-6 26 4-10 6-20 4-26-4z\" fill=\"#22C55E\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><path d=\"M60 40c-14-8-34 0-34 24 0 22 16 38 30 34 3-1 5-1 8 0 14 4 30-12 30-34 0-24-20-32-34-24z\" fill=\"#EF4444\" stroke=\"#1E293B\" stroke-width=\"3\"/></svg>"},{"letter":"F","lower":"f","word":"Foto","syllables":"Fo · to","isVowel":false,"sentence":"Foto kenangan manis bersama keluarga tersayang.","voiceScript":"Huruf F! F untuk Foto. Fo, to, Foto! Senyum ceria untuk ambil foto!","accentHex":"#4F46E5","surfaceTint":"#EEF2FF","svg":"<svg viewBox=\"0 0 120 120\"><rect x=\"20\" y=\"34\" width=\"80\" height=\"58\" rx=\"10\" fill=\"#6366F1\" stroke=\"#1E293B\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"63\" r=\"19\" fill=\"#E0E7FF\" stroke=\"#1E293B\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"63\" r=\"11\" fill=\"#312E81\" stroke=\"#1E293B\" stroke-width=\"2\"/><rect x=\"82\" y=\"42\" width=\"10\" height=\"7\" rx=\"2\" fill=\"#FDE047\" stroke=\"#1E293B\" stroke-width=\"2\"/></svg>"},{"letter":"G","lower":"g","word":"Gajah","syllables":"Ga · jah","isVowel":false,"sentence":"Gajah besar mempunyai belalai yang panjang.","voiceScript":"Huruf G! G untuk Gajah. Ga, jah, Gajah! Gajah besar ada belalai panjang.","accentHex":"#0369A1","surfaceTint":"#F0F9FF","svg":"<svg viewBox=\"0 0 120 120\"><ellipse cx=\"32\" cy=\"54\" rx=\"16\" ry=\"22\" fill=\"#94A3B8\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><ellipse cx=\"88\" cy=\"54\" rx=\"16\" ry=\"22\" fill=\"#94A3B8\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><circle cx=\"60\" cy=\"56\" r=\"26\" fill=\"#CBD5E1\" stroke=\"#1E293B\" stroke-width=\"3\"/><path d=\"M54 64c0 18-10 28 2 34 8 4 14-4 8-10-4-4-2-14-2-24\" fill=\"#CBD5E1\" stroke=\"#1E293B\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"48\" cy=\"50\" r=\"3.5\" fill=\"#1E293B\"/><circle cx=\"72\" cy=\"50\" r=\"3.5\" fill=\"#1E293B\"/></svg>"},{"letter":"H","lower":"h","word":"Harimau","syllables":"Ha · ri · mau","isVowel":false,"sentence":"Harimau belang berjalan gagah di dalam hutan.","voiceScript":"Huruf H! H untuk Harimau. Ha, ri, mau, Harimau! Harimau belang sangat gagah.","accentHex":"#EA580C","surfaceTint":"#FFF7ED","svg":"<svg viewBox=\"0 0 120 120\"><circle cx=\"34\" cy=\"34\" r=\"10\" fill=\"#F97316\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><circle cx=\"86\" cy=\"34\" r=\"10\" fill=\"#F97316\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><circle cx=\"60\" cy=\"60\" r=\"32\" fill=\"#FB923C\" stroke=\"#1E293B\" stroke-width=\"3\"/><ellipse cx=\"60\" cy=\"70\" rx=\"18\" ry=\"14\" fill=\"#FEF3C7\"/><circle cx=\"47\" cy=\"54\" r=\"3.5\" fill=\"#1E293B\"/><circle cx=\"73\" cy=\"54\" r=\"3.5\" fill=\"#1E293B\"/></svg>"},{"letter":"I","lower":"i","word":"Ikan","syllables":"I · kan","isVowel":true,"sentence":"Ikan kecil berenang laju di dalam air jernih.","voiceScript":"Huruf I! I untuk Ikan. I, kan, Ikan! Ikan kecil berenang di air jernih.","accentHex":"#0891B2","surfaceTint":"#ECFEFF","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M84 60l20-18v36z\" fill=\"#06B6D4\" stroke=\"#1E293B\" stroke-width=\"3\"/><ellipse cx=\"56\" cy=\"60\" rx=\"34\" ry=\"22\" fill=\"#38BDF8\" stroke=\"#1E293B\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"56\" r=\"4\" fill=\"#1E293B\"/></svg>"},{"letter":"J","lower":"j","word":"Jambu","syllables":"Jam · bu","isVowel":false,"sentence":"Buah jambu rangup rasanya manis dan segar.","voiceScript":"Huruf J! J untuk Jambu. Jam, bu, Jambu! Buah jambu manis dan segar.","accentHex":"#DB2777","surfaceTint":"#FDF2F8","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M60 20v14\" stroke=\"#78350F\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M60 28c14-8 24-2 22 8-9 4-16 0-22-8z\" fill=\"#22C55E\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><path d=\"M60 34c16 0 26 24 28 42 2 14-8 24-28 24S30 90 32 76c2-18 12-42 28-42z\" fill=\"#F472B6\" stroke=\"#1E293B\" stroke-width=\"3\"/></svg>"},{"letter":"K","lower":"k","word":"Kucing","syllables":"Ku · cing","isVowel":false,"sentence":"Kucing comel berbunyi meow dan suka bermain.","voiceScript":"Huruf K! K untuk Kucing. Ku, cing, Kucing! Meow! Kucing comel suka bermain.","accentHex":"#D97706","surfaceTint":"#FFFBEB","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M32 46L28 22l20 14zM88 46l4-24-20 14z\" fill=\"#FBBF24\" stroke=\"#1E293B\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"64\" r=\"30\" fill=\"#FDE68A\" stroke=\"#1E293B\" stroke-width=\"3\"/><circle cx=\"48\" cy=\"58\" r=\"3.5\" fill=\"#1E293B\"/><circle cx=\"72\" cy=\"58\" r=\"3.5\" fill=\"#1E293B\"/><path d=\"M56 66h8l-4 5z\" fill=\"#F472B6\"/></svg>"},{"letter":"L","lower":"l","word":"Lori","syllables":"Lo · ri","isVowel":false,"sentence":"Lori mainan membawa blok kayu berwarna-warni.","voiceScript":"Huruf L! L untuk Lori. Lo, ri, Lori! Lori mainan membawa blok kayu.","accentHex":"#2563EB","surfaceTint":"#EFF6FF","svg":"<svg viewBox=\"0 0 120 120\"><rect x=\"18\" y=\"38\" width=\"54\" height=\"40\" rx=\"6\" fill=\"#3B82F6\" stroke=\"#1E293B\" stroke-width=\"3\"/><path d=\"M72 48h22l10 14v16H72V48z\" fill=\"#F59E0B\" stroke=\"#1E293B\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"82\" r=\"11\" fill=\"#334155\" stroke=\"#1E293B\" stroke-width=\"3\"/><circle cx=\"88\" cy=\"82\" r=\"11\" fill=\"#334155\" stroke=\"#1E293B\" stroke-width=\"3\"/></svg>"},{"letter":"M","lower":"m","word":"Mangga","syllables":"Mang · ga","isVowel":false,"sentence":"Buah mangga kuning rasanya sungguh lazat.","voiceScript":"Huruf M! M untuk Mangga. Mang, ga, Mangga! Buah mangga kuning sungguh manis.","accentHex":"#CA8A04","surfaceTint":"#FEFCE8","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M68 24c14-6 24 0 22 8-8 4-16 0-22-8z\" fill=\"#22C55E\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><path d=\"M64 28c22 0 32 18 28 38-4 20-20 34-38 30-16-4-24-18-16-32 6-10 6-36 26-36z\" fill=\"#FACC15\" stroke=\"#1E293B\" stroke-width=\"3\"/></svg>"},{"letter":"N","lower":"n","word":"Nanas","syllables":"Na · nas","isVowel":false,"sentence":"Nanas manis memakai mahkota daun hijau.","voiceScript":"Huruf N! N untuk Nanas. Na, nas, Nanas! Buah nanas ada mahkota daun hijau.","accentHex":"#B45309","surfaceTint":"#FFFBEB","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M60 16l-10 24h20zM46 22l6 20 12-4zM74 22l-6 20-12-4z\" fill=\"#22C55E\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><ellipse cx=\"60\" cy=\"70\" rx=\"25\" ry=\"30\" fill=\"#F59E0B\" stroke=\"#1E293B\" stroke-width=\"3\"/></svg>"},{"letter":"O","lower":"o","word":"Oren","syllables":"O · ren","isVowel":true,"sentence":"Buah oren bulat kaya dengan vitamin C.","voiceScript":"Huruf O! O untuk Oren. O, ren, Oren! Buah oren bulat sangat berkhasiat.","accentHex":"#EA580C","surfaceTint":"#FFF7ED","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M60 26c12-10 24-4 22 6-8 4-16 2-22-6z\" fill=\"#22C55E\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><circle cx=\"60\" cy=\"64\" r=\"33\" fill=\"#FB923C\" stroke=\"#1E293B\" stroke-width=\"3\"/></svg>"},{"letter":"P","lower":"p","word":"Payung","syllables":"Pa · yung","isVowel":false,"sentence":"Payung melindungi kita sewaktu hari hujan.","voiceScript":"Huruf P! P untuk Payung. Pa, yung, Payung! Payung melindungi kita waktu hujan.","accentHex":"#7C3AED","surfaceTint":"#F5F3FF","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M60 22v68c0 7-10 7-10 0\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M20 62c0-22 18-36 40-36s40 14 40 36c-10-6-20-6-27 0-8-6-18-6-26 0-8-6-17-6-27 0z\" fill=\"#8B5CF6\" stroke=\"#1E293B\" stroke-width=\"3\"/></svg>"},{"letter":"Q","lower":"q","word":"Quran","syllables":"Qu · ran","isVowel":false,"sentence":"Membaca buku mulia dengan hati yang tenang.","voiceScript":"Huruf Q! Q untuk Quran. Qu, ran, Quran! Membaca dengan hati yang tenang.","accentHex":"#059669","surfaceTint":"#ECFDF5","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M22 36c14-4 28 0 38 8 10-8 24-12 38-8v52c-14-4-28 0-38 8-10-8-24-12-38-8V36z\" fill=\"#FEFCE8\" stroke=\"#1E293B\" stroke-width=\"3\"/><path d=\"M60 44v52\" stroke=\"#1E293B\" stroke-width=\"2.5\"/></svg>"},{"letter":"R","lower":"r","word":"Rumah","syllables":"Ru · mah","isVowel":false,"sentence":"Rumah cantik tempat keluarga berkumpul gembira.","voiceScript":"Huruf R! R untuk Rumah. Ru, mah, Rumah! Rumah tempat kita tinggal bersama keluarga.","accentHex":"#DC2626","surfaceTint":"#FEF2F2","svg":"<svg viewBox=\"0 0 120 120\"><rect x=\"28\" y=\"56\" width=\"64\" height=\"42\" fill=\"#FEF3C7\" stroke=\"#1E293B\" stroke-width=\"3\"/><path d=\"M18 58L60 24l42 34H18z\" fill=\"#EF4444\" stroke=\"#1E293B\" stroke-width=\"3\"/><rect x=\"50\" y=\"68\" width=\"20\" height=\"30\" fill=\"#92400E\" stroke=\"#1E293B\" stroke-width=\"2.5\"/></svg>"},{"letter":"S","lower":"s","word":"Singa","syllables":"Si · nga","isVowel":false,"sentence":"Singa berambut lebat mengaum di padang savana.","voiceScript":"Huruf S! S untuk Singa. Si, nga, Singa! Singa berambut lebat dan berani.","accentHex":"#D97706","surfaceTint":"#FFFBEB","svg":"<svg viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"34\" fill=\"#F59E0B\" stroke=\"#1E293B\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"62\" r=\"22\" fill=\"#FDE68A\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><circle cx=\"51\" cy=\"58\" r=\"3\" fill=\"#1E293B\"/><circle cx=\"69\" cy=\"58\" r=\"3\" fill=\"#1E293B\"/></svg>"},{"letter":"T","lower":"t","word":"Topi","syllables":"To · pi","isVowel":false,"sentence":"Topi dipakai di kepala semasa bermain di taman.","voiceScript":"Huruf T! T untuk Topi. To, pi, Topi! Kita pakai topi ketika matahari terik.","accentHex":"#0284C7","surfaceTint":"#F0F9FF","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M30 66c0-20 12-32 30-32s30 12 30 32\" fill=\"#0EA5E9\" stroke=\"#1E293B\" stroke-width=\"3\"/><path d=\"M28 66h64l14 10c-22 6-66 6-82-2l4-8z\" fill=\"#F59E0B\" stroke=\"#1E293B\" stroke-width=\"3\"/></svg>"},{"letter":"U","lower":"u","word":"Ular","syllables":"U · lar","isVowel":true,"sentence":"Ular hijau panjang menjalar perlahan di rumput.","voiceScript":"Huruf U! U untuk Ular. U, lar, Ular! Ular hijau panjang menjalar di rumput.","accentHex":"#16A34A","surfaceTint":"#F0FDF4","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M30 84c-8-14 4-24 22-24s26-10 16-22c-6-7-22-4-22 6\" fill=\"none\" stroke=\"#22C55E\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"44\" cy=\"44\" r=\"10\" fill=\"#22C55E\" stroke=\"#1E293B\" stroke-width=\"2.5\"/></svg>"},{"letter":"V","lower":"v","word":"Vas","syllables":"Vas","isVowel":false,"sentence":"Vas bunga indah menghiasi ruang tamu.","voiceScript":"Huruf V! V untuk Vas. Vas! Vas bunga cantik di atas meja.","accentHex":"#0D9488","surfaceTint":"#F0FDFA","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M60 32v22M48 36l8 18M72 36l-8 18\" stroke=\"#16A34A\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"26\" r=\"7\" fill=\"#F43F5E\" stroke=\"#1E293B\" stroke-width=\"2\"/><path d=\"M46 52h28l-6 12c10 12 8 34-8 34s-18-22-8-34l-6-12z\" fill=\"#14B8A6\" stroke=\"#1E293B\" stroke-width=\"3\"/></svg>"},{"letter":"W","lower":"w","word":"Wau","syllables":"Wau","isVowel":false,"sentence":"Wau bulan terbang tinggi di tiup bayu petang.","voiceScript":"Huruf W! W untuk Wau. Wau! Wau bulan tradisional terbang tinggi di langit.","accentHex":"#4F46E5","surfaceTint":"#EEF2FF","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M60 18c10 12 24 14 34 10-4 14-14 24-34 26-20-2-30-12-34-26 10 4 24 2 34-10z\" fill=\"#6366F1\" stroke=\"#1E293B\" stroke-width=\"3\"/><path d=\"M60 54c16 4 24 16 20 30-10-4-14 6-20 14-6-8-10-18-20-14-4-14 4-26 20-30z\" fill=\"#F59E0B\" stroke=\"#1E293B\" stroke-width=\"3\"/></svg>"},{"letter":"X","lower":"x","word":"Xilofon","syllables":"Xi · lo · fon","isVowel":false,"sentence":"Xilofon berwarna-warni menghasilkan bunyi muzik merdu.","voiceScript":"Huruf X! X untuk Xilofon. Xi, lo, fon, Xilofon! Ketuk xilofon untuk bunyi muzik!","accentHex":"#9333EA","surfaceTint":"#FAF5FF","svg":"<svg viewBox=\"0 0 120 120\"><rect x=\"24\" y=\"34\" width=\"12\" height=\"52\" rx=\"4\" fill=\"#EF4444\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"42\" y=\"38\" width=\"12\" height=\"44\" rx=\"4\" fill=\"#F59E0B\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"60\" y=\"42\" width=\"12\" height=\"36\" rx=\"4\" fill=\"#22C55E\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"78\" y=\"46\" width=\"12\" height=\"28\" rx=\"4\" fill=\"#3B82F6\" stroke=\"#1E293B\" stroke-width=\"2.5\"/></svg>"},{"letter":"Y","lower":"y","word":"Yo-yo","syllables":"Yo · yo","isVowel":false,"sentence":"Yo-yo berpusing naik dan turun mengikut tali.","voiceScript":"Huruf Y! Y untuk Yo-yo. Yo, yo, Yo-yo! Yo-yo naik dan turun dengan seronok.","accentHex":"#E11D48","surfaceTint":"#FFF1F2","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M60 16v30\" stroke=\"#1E293B\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"70\" r=\"28\" fill=\"#F43F5E\" stroke=\"#1E293B\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"70\" r=\"14\" fill=\"#FEF08A\" stroke=\"#1E293B\" stroke-width=\"2.5\"/></svg>"},{"letter":"Z","lower":"z","word":"Zirafah","syllables":"Zi · ra · fah","isVowel":false,"sentence":"Zirafah tinggi memakan daun di pucuk pokok.","voiceScript":"Huruf Z! Z untuk Zirafah. Zi, ra, fah, Zirafah! Leher zirafah sangat tinggi!","accentHex":"#CA8A04","surfaceTint":"#FEFCE8","svg":"<svg viewBox=\"0 0 120 120\"><path d=\"M44 50l4 50h22l-4-50z\" fill=\"#FACC15\" stroke=\"#1E293B\" stroke-width=\"3\"/><ellipse cx=\"56\" cy=\"38\" rx=\"18\" ry=\"14\" fill=\"#FACC15\" stroke=\"#1E293B\" stroke-width=\"3\"/><circle cx=\"49\" cy=\"34\" r=\"3\" fill=\"#1E293B\"/></svg>"}];
+    const SPELLING = [{"id":"bola","word":"BOLA","letterRef":"B","syllables":"BO · LA","hint":"Mainan bulat yang melantun di padang."},{"id":"ayam","word":"AYAM","letterRef":"A","syllables":"A · YAM","hint":"Haiwan yang berkokok pada waktu pagi."},{"id":"ikan","word":"IKAN","letterRef":"I","syllables":"I · KAN","hint":"Haiwan yang berenang di dalam air."},{"id":"epal","word":"EPAL","letterRef":"E","syllables":"E · PAL","hint":"Buah merah yang manis dan rangup."},{"id":"topi","word":"TOPI","letterRef":"T","syllables":"TO · PI","hint":"Dipakai di kepala supaya tidak panas."},{"id":"lori","word":"LORI","letterRef":"L","syllables":"LO · RI","hint":"Kenderaan besar yang membawa muatan."},{"id":"oren","word":"OREN","letterRef":"O","syllables":"O · REN","hint":"Buah bulat berwarna jingga yang sedap."},{"id":"daun","word":"DAUN","letterRef":"D","syllables":"DA · UN","hint":"Bahagian pokok yang berwarna hijau."},{"id":"foto","word":"FOTO","letterRef":"F","syllables":"FO · TO","hint":"Gambar kenangan yang diambil dengan kamera."},{"id":"wau","word":"WAU","letterRef":"W","syllables":"WAU","hint":"Layang-layang tradisional Malaysia."}];
+    const WELCOME = "Hai adik! Nama saya Bobo. Jom belajar ABC bersama-sama! Kita akan bermain sambil belajar. Adik dah bersedia? Jom mula!";
+    const BOBO_SVG = "<svg viewBox=\"0 0 120 120\" class=\"bobo-avatar\" aria-label=\"Bobo\">\n  <circle cx=\"32\" cy=\"34\" r=\"14\" fill=\"#78350F\" stroke=\"#1E293B\" stroke-width=\"3\"/>\n  <circle cx=\"88\" cy=\"34\" r=\"14\" fill=\"#78350F\" stroke=\"#1E293B\" stroke-width=\"3\"/>\n  <circle cx=\"32\" cy=\"34\" r=\"7\" fill=\"#FDE68A\"/>\n  <circle cx=\"88\" cy=\"34\" r=\"7\" fill=\"#FDE68A\"/>\n  <ellipse cx=\"60\" cy=\"86\" rx=\"30\" ry=\"26\" fill=\"#92400E\" stroke=\"#1E293B\" stroke-width=\"3\"/>\n  <path d=\"M40 72c10 14 30 14 40 0l-6 26H46z\" fill=\"#38BDF8\" stroke=\"#1E293B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n  <path d=\"M44 68c10 8 22 8 32 0\" fill=\"none\" stroke=\"#FACC15\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <circle cx=\"60\" cy=\"50\" r=\"28\" fill=\"#92400E\" stroke=\"#1E293B\" stroke-width=\"3\"/>\n  <ellipse cx=\"60\" cy=\"57\" rx=\"14\" ry=\"11\" fill=\"#FEF3C7\" stroke=\"#1E293B\" stroke-width=\"2\"/>\n  <ellipse cx=\"60\" cy=\"53\" rx=\"5\" ry=\"3.5\" fill=\"#1E293B\"/>\n  <path d=\"M53 61c4 4 10 4 14 0\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"48\" cy=\"46\" r=\"3.5\" fill=\"#1E293B\"/>\n  <circle cx=\"72\" cy=\"46\" r=\"3.5\" fill=\"#1E293B\"/>\n  <circle cx=\"47\" cy=\"44.8\" r=\"1.2\" fill=\"#FFFFFF\"/>\n  <circle cx=\"71\" cy=\"44.8\" r=\"1.2\" fill=\"#FFFFFF\"/>\n</svg>";
+
+    let state = {
+      view: 'home',
+      idx: 0,
+      sound: true,
+      stars: Number(localStorage.getItem('bobo_stars') || 0),
+      heard: JSON.parse(localStorage.getItem('bobo_heard') || '[]'),
+      boboText: WELCOME,
+      quiz: null,
+      spellIdx: 0,
+      spellFilled: [],
+      spellTiles: []
+    };
+
+    function save() {
+      localStorage.setItem('bobo_stars', String(state.stars));
+      localStorage.setItem('bobo_heard', JSON.stringify(state.heard));
+    }
+
+    function chime(type) {
+      if (!state.sound) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        const notes = type === 'ok' ? [523, 659, 784] : type === 'no' ? [330, 280] : [587];
+        notes.forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle'; o.frequency.value = f;
+          g.gain.setValueAtTime(0.06, now + i * 0.09);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.09 + 0.18);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.2);
+        });
+      } catch {}
+    }
+
+    function speak(text) {
+      state.boboText = text;
+      if (!state.sound || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ms-MY'; u.rate = 0.92; u.pitch = 1.08;
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleSound() {
+      state.sound = !state.sound;
+      const btn = document.getElementById('sound-toggle');
+      btn.textContent = state.sound ? 'Suara: Hidup' : 'Suara: Senyap';
+      btn.className = state.sound ? 'sound-btn' : 'sound-btn muted';
+      if (!state.sound && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function go(view) {
+      state.view = view;
+      ['home','learn','quiz','spell'].forEach(v => {
+        document.getElementById('nav-' + v).className = v === view ? 'nav-btn active' : 'nav-btn';
+      });
+      if (view === 'learn') {
+        const cur = LETTERS[state.idx];
+        if (!state.heard.includes(cur.letter)) { state.heard.push(cur.letter); save(); }
+        speak(cur.voiceScript);
+      } else if (view === 'quiz') {
+        startQuiz(); return;
+      } else if (view === 'spell') {
+        loadSpell(0); return;
+      } else {
+        speak(WELCOME);
+      }
+      render();
+    }
+
+    function pickLetter(i) {
+      state.idx = (i + LETTERS.length) % LETTERS.length;
+      const cur = LETTERS[state.idx];
+      if (!state.heard.includes(cur.letter)) { state.heard.push(cur.letter); save(); }
+      chime('tap');
+      speak(cur.voiceScript);
+      render();
+    }
+
+    function spellCurrent() {
+      const cur = LETTERS[state.idx];
+      const sp = cur.word.replace(/[^A-Za-z]/g,'').toUpperCase().split('').join(', ');
+      speak('Mari eja ' + cur.word + '! ' + sp + ', ' + cur.word + '!');
+    }
+
+    function startQuiz() {
+      const pool = [...LETTERS].sort(() => Math.random() - 0.5).slice(0, 5);
+      const rounds = pool.map((t, i) => {
+        const dist = LETTERS.filter(x => x.letter !== t.letter).sort(() => Math.random() - 0.5).slice(0, 3);
+        return { target: t, opts: [t, ...dist].sort(() => Math.random() - 0.5), mode: i % 2 === 0 ? 'letter' : 'pic' };
+      });
+      state.quiz = { rounds, r: 0, score: 0, solved: false, wrong: [], done: false };
+      const q = rounds[0];
+      speak(q.mode === 'letter' ? 'Adik, mana satu huruf ' + q.target.letter + ' untuk ' + q.target.word + '?' : 'Cari gambar bermula huruf ' + q.target.letter + '!');
+      render();
+    }
+
+    function answerQuiz(letter) {
+      const q = state.quiz, round = q.rounds[q.r];
+      if (q.solved) return;
+      const chosen = LETTERS.find(x => x.letter === letter);
+      if (letter === round.target.letter) {
+        q.solved = true;
+        if (q.wrong.length === 0) q.score++;
+        state.stars++; save();
+        chime('ok');
+        speak('Pandai adik! Betul, itu huruf ' + chosen.letter + ' untuk ' + chosen.word + '!');
+      } else {
+        if (!q.wrong.includes(letter)) q.wrong.push(letter);
+        chime('no');
+        speak('Cuba lagi ya adik! Itu huruf ' + chosen.letter + ' untuk ' + chosen.word + '.');
+      }
+      render();
+    }
+
+    function nextQuiz() {
+      const q = state.quiz;
+      if (q.r + 1 >= q.rounds.length) {
+        q.done = true;
+        chime('ok');
+        speak('Tahniah adik! Markah adik ' + q.score + ' daripada ' + q.rounds.length + '!');
+      } else {
+        q.r++; q.solved = false; q.wrong = [];
+        const round = q.rounds[q.r];
+        speak(round.mode === 'letter' ? 'Adik, mana satu huruf ' + round.target.letter + ' untuk ' + round.target.word + '?' : 'Cari gambar bermula huruf ' + round.target.letter + '!');
+      }
+      render();
+    }
+
+    function loadSpell(idx) {
+      state.spellIdx = idx % SPELLING.length;
+      const w = SPELLING[state.spellIdx].word;
+      const extra = ['M','S','K','R','N','P'].filter(c => !w.includes(c)).slice(0, 3);
+      state.spellFilled = [];
+      state.spellTiles = [...w.split(''), ...extra].map((c, i) => ({ id: i, c, used: false })).sort(() => Math.random() - 0.5);
+      speak('Jom eja perkataan ' + w + '! ' + SPELLING[state.spellIdx].hint);
+      render();
+    }
+
+    function tapSpellTile(id) {
+      const w = SPELLING[state.spellIdx].word;
+      const t = state.spellTiles.find(x => x.id === id);
+      if (!t || t.used) return;
+      const need = w[state.spellFilled.length];
+      if (t.c === need) {
+        t.used = true;
+        state.spellFilled.push(t.c);
+        chime('tap');
+        if (state.spellFilled.length === w.length) {
+          state.stars++; save(); chime('ok');
+          speak('Hebat adik! ' + w.split('').join(', ') + ', ' + w + '!');
+        } else {
+          speak('Huruf ' + t.c);
+        }
+      } else {
+        chime('no');
+        speak('Itu huruf ' + t.c + '. Cuba cari huruf ' + need + '!');
+      }
+      render();
+    }
+
+    function render() {
+      const el = document.getElementById('app');
+      if (state.view === 'home') {
+        el.innerHTML = `
+          <div class="card hero">
+            <div>
+              <div class="bobo-row">
+                ${BOBO_SVG}
+                <div>
+                  <div style="color:var(--sky);font-weight:700;font-size:.9rem">Rakan Belajar Bahasa Melayu</div>
+                  <h1 style="font-size:2rem;line-height:1.15">Hai adik! Nama saya Bobo.</h1>
+                </div>
+              </div>
+              <p style="font-size:1.1rem;color:var(--muted);line-height:1.6">Jom belajar ABC bersama-sama! Kita akan bermain sambil belajar dengan suara latar yang ceria. Adik dah bersedia?</p>
+              <div class="meta">${state.heard.length}/26 Huruf Diteroka · ${state.stars} Bintang Terkumpul</div>
+              <div class="btn-row">
+                <button class="btn-primary" onclick="go('learn')">Jom Mula!</button>
+                <button class="btn-amber" onclick="speak(WELCOME)">Dengar Suara Bobo</button>
+              </div>
+            </div>
+            <div style="background:#EFF6FF;border:1px solid var(--border);border-radius:18px;padding:24px;text-align:center">
+              <div style="display:flex;justify-content:center;gap:10px;margin-bottom:14px">
+                <span style="width:54px;height:54px;background:#fff;border:2px solid #0284C7;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-family:Outfit;font-size:1.7rem;font-weight:800;color:#0284C7">A</span>
+                <span style="width:54px;height:54px;background:#fff;border:2px solid #D97706;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-family:Outfit;font-size:1.7rem;font-weight:800;color:#D97706">B</span>
+                <span style="width:54px;height:54px;background:#fff;border:2px solid #059669;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-family:Outfit;font-size:1.7rem;font-weight:800;color:#059669">C</span>
+              </div>
+              <div style="font-weight:700">Bilik Mainan ABC Bobo</div>
+              <div class="meta">Tekan mana-mana aktiviti di bawah</div>
+            </div>
+          </div>
+          <div class="grid-3">
+            <button class="mode-card" onclick="go('learn')"><h3>Kenal Huruf A–Z</h3><p class="meta">Lihat gambar comel dan dengar sebutan huruf.</p></button>
+            <button class="mode-card" onclick="go('quiz')"><h3>Permainan Teka Huruf</h3><p class="meta">Dengar soalan Bobo dan kumpul bintang.</p></button>
+            <button class="mode-card" onclick="go('spell')"><h3>Eja Perkataan Mudah</h3><p class="meta">Susun blok huruf menjadi perkataan.</p></button>
+          </div>`;
+      } else if (state.view === 'learn') {
+        const cur = LETTERS[state.idx];
+        el.innerHTML = `
+          <div class="split">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+                <span class="meta">${cur.isVowel ? 'Huruf Vokal' : 'Huruf Konsonan'} · ${state.idx+1} / 26</span>
+                <div style="display:flex;gap:8px">
+                  <button class="btn-ghost" onclick="pickLetter(state.idx - 1)">◀</button>
+                  <button class="btn-ghost" onclick="pickLetter(state.idx + 1)">▶</button>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;align-items:center">
+                <div class="spot-illus" style="background:${cur.surfaceTint}">${cur.svg}</div>
+                <div>
+                  <div class="display" style="font-size:4.2rem;font-weight:800;line-height:1;color:${cur.accentHex}">${cur.letter} <span style="color:#94A3B8;font-size:3rem">${cur.lower}</span></div>
+                  <h2 style="font-size:2rem;margin-top:8px">${cur.word}</h2>
+                  <div style="color:var(--sky);font-weight:600;margin-top:4px">Suku kata: ${cur.syllables}</div>
+                  <p style="color:var(--muted);margin-top:8px;line-height:1.5">${cur.sentence}</p>
+                  <div class="btn-row">
+                    <button class="btn-primary" onclick="speak(LETTERS[state.idx].voiceScript)">Dengar Sebutan</button>
+                    <button class="btn-amber" onclick="spellCurrent()">Eja Perkataan</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:4px">Papan Huruf ABC</h3>
+              <div class="meta">${state.heard.length}/26 sudah didengar</div>
+              <div class="az-grid">
+                ${LETTERS.map((it, i) => `<button class="az-tile ${i===state.idx?'active':''} ${state.heard.includes(it.letter)?'heard':''}" onclick="pickLetter(${i})"><div class="display" style="font-size:1.25rem;font-weight:800">${it.letter}${it.lower}</div><div style="font-size:.7rem;opacity:.75">${it.word}</div></button>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      } else if (state.view === 'quiz') {
+        const q = state.quiz;
+        if (q.done) {
+          el.innerHTML = `<div class="card" style="text-align:center;max-width:540px;margin:0 auto">${BOBO_SVG}<h2 style="margin-top:12px;font-size:1.8rem">Tahniah Adik!</h2><p class="meta" style="font-size:1rem">Markah: ${q.score} / ${q.rounds.length} · Jumlah Bintang: ${state.stars}</p><div class="btn-row" style="justify-content:center"><button class="btn-primary" onclick="startQuiz()">Main Lagi</button></div></div>`;
+          return;
+        }
+        const round = q.rounds[q.r];
+        const prompt = round.mode === 'letter' ? 'Mana satu huruf ' + round.target.letter + ' untuk ' + round.target.word + '?' : 'Cari gambar yang bermula dengan huruf ' + round.target.letter + '!';
+        el.innerHTML = `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="meta">Pusingan ${q.r+1} / ${q.rounds.length} · Skor: ${q.score}</span>
+              <button class="btn-amber" style="padding:8px 14px" onclick="speak('${prompt.replace(/'/g,"")}')">Ulang Soalan</button>
+            </div>
+            <h2 style="text-align:center;margin:18px 0;font-size:1.6rem">${prompt}</h2>
+            <div style="text-align:center">
+              ${round.mode === 'letter' ? `<div class="spot-illus" style="background:${round.target.surfaceTint}">${round.target.svg}</div>` : `<div class="display" style="display:inline-flex;width:100px;height:100px;align-items:center;justify-content:center;border-radius:20px;background:#FFFBEB;border:1px solid #FDE68A;font-size:3.5rem;font-weight:800;color:#B45309">${round.target.letter}</div>`}
+            </div>
+            <div class="quiz-grid">
+              ${round.opts.map(o => {
+                const ok = q.solved && o.letter === round.target.letter;
+                const no = q.wrong.includes(o.letter);
+                return `<button class="opt-card ${ok?'correct':''} ${no?'wrong':''}" onclick="answerQuiz('${o.letter}')">${round.mode==='letter' ? `<span class="display" style="font-size:2.6rem;font-weight:800">${o.letter}</span>` : `${o.svg}<span style="font-weight:700;margin-top:6px">${o.word}</span>`}</button>`;
+              }).join('')}
+            </div>
+            ${q.solved ? `<div style="text-align:center;margin-top:20px"><button class="btn-primary" onclick="nextQuiz()">Soalan Seterusnya</button></div>` : ''}
+          </div>`;
+      } else if (state.view === 'spell') {
+        const w = SPELLING[state.spellIdx];
+        const ref = LETTERS.find(x => x.letter === w.letterRef) || LETTERS[0];
+        const done = state.spellFilled.length === w.word.length;
+        el.innerHTML = `
+          <div class="card" style="text-align:center;max-width:680px;margin:0 auto">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+              <span class="meta">Perkataan ${state.spellIdx+1}/${SPELLING.length} · ${w.syllables}</span>
+              <button class="btn-amber" style="padding:8px 14px" onclick="speak('Jom eja ' + SPELLING[state.spellIdx].word)">Dengar Petunjuk</button>
+            </div>
+            <div class="spot-illus" style="background:${ref.surfaceTint}">${ref.svg}</div>
+            <p class="meta" style="margin-top:10px">${w.hint}</p>
+            <div class="slots">${w.word.split('').map((_, i) => `<div class="slot ${state.spellFilled[i]?'filled':''}">${state.spellFilled[i]||'_'}</div>`).join('')}</div>
+            <div class="tiles">${state.spellTiles.map(t => `<button class="tile" ${t.used||done?'disabled':''} onclick="tapSpellTile(${t.id})">${t.c}</button>`).join('')}</div>
+            <div class="btn-row" style="justify-content:center">
+              <button class="btn-ghost" onclick="loadSpell(state.spellIdx)">Susun Semula</button>
+              <button class="btn-primary" onclick="loadSpell(state.spellIdx + 1)">${done ? 'Perkataan Seterusnya' : 'Langkau'}</button>
+            </div>
+          </div>`;
+      }
+    }
+    render();
+  </script>
+</body>
+</html>
